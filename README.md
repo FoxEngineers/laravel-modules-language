@@ -17,6 +17,29 @@ composer require foxengineers/laravel-modules-language
 php artisan migrate
 ```
 
+Requires PHP 8.3+ and Laravel 13.17+. The service provider is discovered automatically.
+
+> Until `foxengineers/laravel-modules-language` is listed on Packagist, install the same code from the fork:
+>
+> ```bash
+> composer require tranvantri/laravel-modules-language
+> php artisan migrate
+> ```
+>
+> Or straight from GitHub, by adding the repository to the app's `composer.json`:
+>
+> ```json
+> "repositories": [
+>     { "type": "vcs", "url": "https://github.com/FoxEngineers/laravel-modules-language" }
+> ]
+> ```
+>
+> then `composer require foxengineers/laravel-modules-language:^1.0`.
+
+`php artisan migrate` creates the `languages`, `language_translations` and `language_model_translations` tables.
+Coming from an older version, the same migration copies the rows of the old `phrases` table into
+`language_translations` (one row per locale) and leaves `phrases` in place for you to drop.
+
 Optionally publish the config:
 
 ```bash
